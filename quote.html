@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quote Generator</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+
+      body {
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #f3e2e2;
+      }
+
+      .quot {
+        background: #19587d;
+        padding: 40px 60px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        text-align: center;
+        color: white;
+        max-width: 500px;
+        transition: transform 0.3s ease;
+      }
+
+      #quot {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        line-height: 1.6;
+        font-style: italic;
+      }
+
+      button {
+        padding: 10px 25px;
+        font-size: 1rem;
+        color: black;
+        background-color: #b8daff;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #61a7dc;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quot">
+      <p id="quot">Click the button to get a quote!</p>
+      <button onclick="showQuote()">New Quote</button>
+    </div>
+
+    <script>
+      let quotes = [
+        "Be yourself; everyone else is already taken.",
+        "The future is no place to place your better days.",
+        "You miss 100% of the shots you don't take.",
+        "If you're going through hell, keep going.",
+        "A journey of a thousand miles begins with a single step.",
+        "The best revenge is massive success.",
+        "Do something today that your future self will thank you for.",
+        "Dream big and dare to fail.",
+      ];
+
+      function getQuote() {
+        let arr = Math.floor(Math.random() * quotes.length);
+        return quotes[arr];
+      }
+
+      function showQuote() {
+        document.getElementById("quot").innerText = getQuote();
+      }
+    </script>
+  </body>
+</html>
